@@ -1,0 +1,50 @@
+# ==========================================
+# WORKFLOW NAME
+# ==========================================
+name: Build My Angular app
+
+# ==========================================
+# 1. THE EVENT (What triggers this workflow?)
+# ==========================================
+on: 
+  push:
+    # This workflow will only run when code is pushed to the 'main' branch
+    branches: [main]
+
+# ==========================================
+# 2. THE JOBS (What needs to be executed?)
+# ==========================================
+jobs: 
+  # Job ID: A unique identifier for this specific block of work
+  build-angular-app:
+    
+    # 4. THE RUNNER (What environment do we need?)
+    # We are using a fresh, GitHub-hosted Ubuntu Linux virtual machine
+    runs-on: ubuntu-latest
+
+    # ==========================================
+    # 3. THE STEPS (The sequential tasks)
+    # ==========================================
+    steps:
+      # Step 1: Clone the code onto the runner
+      # Without this, the runner's workspace is completely empty
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Install Node.js
+      # Angular requires Node.js to run commands like 'npm'
+      - name: Setup Node JS
+        uses: actions/setup-node@v4
+        with:
+          # This specifies the exact Node.js version we want to use (v22)
+          node-version: '22'
+
+      # Step 3: Install all project dependencies
+      # This reads your package.json file and downloads the required node_modules
+      - name: Install Dependencies
+        run: npm install
+
+      # Step 4: Compile the Angular application
+      # This runs the production build command defined in your package.json
+      - name: Build Angular App
+        run: npm run build
